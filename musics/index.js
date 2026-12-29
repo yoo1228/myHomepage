@@ -9,7 +9,7 @@ async function getAllVideos() {
     try {
         do {
             const pageParam = nextPageToken ? `&pageToken=${nextPageToken}` : "";
-            const url = `https://googleapis.com/${PL_ID}&maxResults=50&key=${API_KEY}${pageParam}`;
+            const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${PL_ID}&maxResults=50&key=${API_KEY}${pageParam}`;
 
             const res = await fetch(url);
             if (!res.ok) {
